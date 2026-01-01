@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Life Quotes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: rgb(235, 225, 209);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Decorative background elements */
+        .bg-shape1, .bg-shape2, .bg-shape3 {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+        .bg-shape1 {
+            top: -80px; left: -80px;
+            width: 320px; height: 320px;
+            background: radial-gradient(circle at 60% 40%, rgb(65, 100, 74) 60%, transparent 100%);
+            border-radius: 50%;
+        }
+        .bg-shape2 {
+            bottom: -100px; right: -100px;
+            width: 340px; height: 340px;
+            background: radial-gradient(circle at 40% 60%, rgb(13, 71, 21) 60%, transparent 100%);
+            border-radius: 50%;
+        }
+        .bg-shape3 {
+            top: 40vh; left: 60vw;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle at 50% 50%, rgb(233, 118, 43) 60%, transparent 100%);
+            border-radius: 50%;
+        }
+        .quote-container {
+            width: 90vw;
+            max-width: 500px;
+            min-height: 200px;
+            border-radius: 32px 18px 28px 22px/22px 32px 18px 28px;
+            box-shadow: 0 6px 32px 0 rgba(60,40,20,0.13), 0 1.5px 0 #e2c290 inset;
+            border: 2.5px solid #e2c290;
+            outline: 2.5px dashed #e2c290;
+            outline-offset: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.2rem 1.7rem 2.7rem 1.7rem;
+            margin: 1.5rem 0 0.5rem 0;
+            position: relative;
+            background-clip: padding-box;
+            transition: background 0.7s, transform 0.3s;
+        }
+        .quote {
+            font-size: 1.35rem;
+            font-weight: 500;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.01em;
+            line-height: 1.5;
+        }
+        .author {
+            font-size: 1.05rem;
+            font-weight: 400;
+            text-align: right;
+            width: 100%;
+            color: #7a5c2e;
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+        .next-btn {
+            margin-top: 2rem;
+            padding: 0.7rem 2.2rem;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid #e2c290;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #fbeee6, #f7d9b9);
+            color: #7a5c2e;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(60,40,20,0.07);
+            transition: background 0.3s, transform 0.2s;
+            font-weight: 600;
+        }
+        .next-btn:hover {
+            background: linear-gradient(90deg, #f7d9b9, #fbeee6);
+            transform: translateY(-2px) scale(1.04) rotate(-1deg);
+        }
+        .footer {
+            margin-top: 2rem;
+            color: #bfa76a;
+            font-size: 0.97rem;
+            font-family: 'Poppins', cursive, sans-serif;
+            letter-spacing: 0.02em;
+        }
+        .doodle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .doodle.top {
+            left: -30px; top: -30px; width: 60px; height: 60px;
+        }
+        .doodle.bottom {
+            right: -30px; bottom: -30px; width: 60px; height: 60px;
+        }
+        .signature {
+            position: absolute;
+            bottom: 10px;
+            left: 18px;
+            font-family: 'Poppins', cursive, sans-serif;
+            font-size: 0.85rem;
+            color: #bfa76a;
+            opacity: 0.7;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shape1"></div>
+    <div class="bg-shape2"></div>
+    <div class="bg-shape3"></div>
+    <div class="quote-container" id="quoteContainer">
+        <svg class="doodle top" viewBox="0 0 60 60"><path d="M10,40 Q30,10 50,40" stroke="#e2c290" stroke-width="3" fill="none"/><circle cx="30" cy="10" r="3" fill="#e2c290"/></svg>
+        <svg class="doodle bottom" viewBox="0 0 60 60"><path d="M10,20 Q30,50 50,20" stroke="#e2c290" stroke-width="3" fill="none"/><circle cx="30" cy="50" r="3" fill="#e2c290"/></svg>
+        <div class="quote" id="quoteText"></div>
+        <div class="author" id="quoteAuthor"></div>
+        <div class="signature">— Handpicked for you</div>
+    </div>
+    <button class="next-btn" onclick="showNextQuote()">Next Quote</button>
+    <div class="footer">Happy New Year! Start your year with positivity ✨</div>
+    <script>
+        const quotes = [
+            {
+                text: "Life is tough, but so are you.",
+                author: "Unknown",
+                bg: "rgb(235, 225, 209)"
+            },
+            {
+                text: "Even the darkest night will end and the sun will rise.",
+                author: "Victor Hugo",
+                bg: "rgb(65, 100, 74)"
+            },
+            {
+                text: "Happiness is not the absence of problems, it's the ability to deal with them.",
+                author: "Steve Maraboli",
+                bg: "rgb(13, 71, 21)"
+            },
+            {
+                text: "Sometimes, the hardest moments lead to the brightest days.",
+                author: "Unknown",
+                bg: "rgb(233, 118, 43)"
+            },
+            {
+                text: "You can't stop the waves, but you can learn to surf.",
+                author: "Jon Kabat-Zinn",
+                bg: "rgb(65, 100, 74)"
+            },
+            {
+                text: "Let your smile change the world, not the world change your smile.",
+                author: "Unknown",
+                bg: "rgb(235, 225, 209)"
+            },
+            {
+                text: "Every struggle is a step closer to happiness.",
+                author: "Unknown",
+                bg: "rgb(13, 71, 21)"
+            }
+        ];
+        let current = 0;
+        function showNextQuote() {
+            current = (current + 1) % quotes.length;
+            setQuote(current);
+        }
+        function setQuote(idx) {
+            const q = quotes[idx];
+            document.getElementById('quoteText').textContent = q.text;
+            document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+            document.getElementById('quoteContainer').style.background = q.bg;
+            // Add a little random rotation and translation for a hand-made feel
+            const rot = (Math.random() - 0.5) * 2.5; // -1.25deg to 1.25deg
+            const tx = (Math.random() - 0.5) * 8; // -4px to 4px
+            const ty = (Math.random() - 0.5) * 8; // -4px to 4px
+            document.getElementById('quoteContainer').style.transform = `rotate(${rot}deg) translate(${tx}px,${ty}px)`;
+        }
+        // Initial quote
+        setQuote(current);
+    </script>
+</body>
+</html>
